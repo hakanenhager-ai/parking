@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Info, X } from 'lucide-react';
 import { AdminView } from './components/AdminView';
 import { Header, type ActiveTab } from './components/Header';
@@ -35,8 +35,27 @@ export function App() {
   const [currentUserId, setCurrentUserId] = useState<string>('u-aleksandra');
   const [isSpecialRequestOpen, setIsSpecialRequestOpen] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
+  const isRemoteUpdateRef = useRef(false);
 
   useEffect(() => {
+    if (!parkingRepository.subscribe) return;
+    const unsubscribe = parkingRepository.subscribe((remote) => {
+      isRemoteUpdateRef.current = true;
+      setState((prev) => ({
+        ...remote,
+        activeSiteId: remote.sites.some((s) => s.id === prev.activeSiteId)
+          ? prev.activeSiteId
+          : remote.sites[0].id,
+      }));
+    });
+    return unsubscribe;
+  }, []);
+
+  useEffect(() => {
+    if (isRemoteUpdateRef.current) {
+      isRemoteUpdateRef.current = false;
+      return;
+    }
     parkingRepository.saveState(state);
   }, [state]);
 

@@ -216,6 +216,19 @@ export interface Translations {
   activeStatus: string;
   closedFromStatus: (d: string) => string;
   siteAdminsCol: string;
+
+  // Web Notifications
+  notifEnableBtn: string;
+  notifEnabledBadge: string;
+  notifBlockedBadge: string;
+  notifTestBookingBtn: string;
+  notifTestMondayBtn: string;
+  notifBookingTitle: (spotId: string) => string;
+  notifBookingBody: (siteName: string) => string;
+  notifMondayTitle: (spotId: string) => string;
+  notifMondayBody: string;
+  notifSentToast: string;
+  notifDeniedToast: string;
 }
 
 export const TRANSLATIONS: Record<Language, Translations> = {
@@ -429,6 +442,18 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     activeStatus: 'Aktiv',
     closedFromStatus: (d) => `Stängd fr.o.m. ${d}`,
     siteAdminsCol: 'Administratör(er)',
+
+    notifEnableBtn: 'Aktivera notiser',
+    notifEnabledBadge: 'Notiser på',
+    notifBlockedBadge: 'Notiser blockade',
+    notifTestBookingBtn: 'Testa 07:15-notis (Bokning)',
+    notifTestMondayBtn: 'Testa måndagsnotis (07:15)',
+    notifBookingTitle: (id) => `${id} bokad idag`,
+    notifBookingBody: (site) => `God morgon! Du har ${site}-parkering bokad idag. Ha en bra dag på kontoret!`,
+    notifMondayTitle: (id) => `Se över ${id} inför nästa vecka`,
+    notifMondayBody: 'Måndag kl 07:15: Bekräfta nästa vecka eller gör justeringar för innevarande vecka om något ändrats.',
+    notifSentToast: 'Notis skickad till din enhet!',
+    notifDeniedToast: 'Notiser är blockerade i webbläsaren. Tillåt dem i webbläsarens inställningar.',
   },
 
   en: {
@@ -639,6 +664,18 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     activeStatus: 'Active',
     closedFromStatus: (d) => `Closed from ${d}`,
     siteAdminsCol: 'Administrator(s)',
+
+    notifEnableBtn: 'Enable notifications',
+    notifEnabledBadge: 'Notifications on',
+    notifBlockedBadge: 'Notifications blocked',
+    notifTestBookingBtn: 'Test 07:15 notice (Booking)',
+    notifTestMondayBtn: 'Test Monday notice (07:15)',
+    notifBookingTitle: (id) => `${id} booked today`,
+    notifBookingBody: (site) => `Good morning! You have parking booked today at ${site}. Have a great day!`,
+    notifMondayTitle: (id) => `Review ${id} for next week`,
+    notifMondayBody: 'Monday 07:15: Confirm next week or adjust the current week if your plans have changed.',
+    notifSentToast: 'Notification sent to your device!',
+    notifDeniedToast: 'Notifications are blocked in your browser. Allow them in browser settings.',
   },
 
   de: {
@@ -849,6 +886,18 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     activeStatus: 'Aktiv',
     closedFromStatus: (d) => `Gesperrt ab ${d}`,
     siteAdminsCol: 'Administrator(en)',
+
+    notifEnableBtn: 'Benachrichtigungen',
+    notifEnabledBadge: 'Mitteilungen an',
+    notifBlockedBadge: 'Blockiert',
+    notifTestBookingBtn: '07:15-Mitteilung testen (Buchung)',
+    notifTestMondayBtn: 'Montagsmeldung testen (07:15)',
+    notifBookingTitle: (id) => `${id} heute gebucht`,
+    notifBookingBody: (site) => `Guten Morgen! Ihr Parkplatz bei ${site} ist heute für Sie reserviert.`,
+    notifMondayTitle: (id) => `${id} für nächste Woche prüfen`,
+    notifMondayBody: 'Montag 07:15: Nächste Woche bestätigen oder aktuelle Woche anpassen.',
+    notifSentToast: 'Benachrichtigung an Ihr Gerät gesendet!',
+    notifDeniedToast: 'Benachrichtigungen sind im Browser blockiert.',
   },
 
   fr: {
@@ -1059,5 +1108,17 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     activeStatus: 'Active',
     closedFromStatus: (d) => `Fermée dès le ${d}`,
     siteAdminsCol: 'Administrateur(s)',
+
+    notifEnableBtn: 'Activer notifications',
+    notifEnabledBadge: 'Notifications actives',
+    notifBlockedBadge: 'Bloquées',
+    notifTestBookingBtn: 'Tester notif 07h15 (Réservation)',
+    notifTestMondayBtn: 'Tester notif lundi (07h15)',
+    notifBookingTitle: (id) => `${id} réservée aujourd'hui`,
+    notifBookingBody: (site) => `Bonjour ! Votre place à ${site} est réservée pour aujourd'hui.`,
+    notifMondayTitle: (id) => `Vérifier ${id} pour la semaine prochaine`,
+    notifMondayBody: 'Lundi 07h15 : Confirmez la semaine prochaine ou ajustez cette semaine si besoin.',
+    notifSentToast: 'Notification envoyée sur votre appareil !',
+    notifDeniedToast: 'Les notifications sont bloquées dans votre navigateur.',
   },
 };

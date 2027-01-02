@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  Bell,
+  BellOff,
   Building2,
   Car,
   CalendarCheck,
@@ -10,6 +12,7 @@ import {
 } from 'lucide-react';
 import { FlagIcon, useLanguage } from '../i18n/LanguageContext';
 import { LANGUAGE_OPTIONS } from '../i18n/translations';
+import type { NotificationPermissionState } from '../services/notificationService';
 import type { Site, User } from '../types/parking';
 import { getSiteLocalTime } from '../utils/dateUtils';
 
@@ -28,6 +31,8 @@ interface HeaderProps {
   pendingRequestsCount: number;
   myBookingsCount: number;
   totalSpotsCount: number;
+  notifPermission: NotificationPermissionState;
+  onEnableNotifications: () => void;
 }
 
 export function Header({
@@ -43,6 +48,8 @@ export function Header({
   pendingRequestsCount,
   myBookingsCount,
   totalSpotsCount,
+  notifPermission,
+  onEnableNotifications,
 }: HeaderProps) {
   const { language, setLanguage, t } = useLanguage();
   const [langMenuOpen, setLangMenuOpen] = useState(false);
@@ -233,6 +240,34 @@ export function Header({
                 </optgroup>
               </select>
             </div>
+
+            {/* Notification Permission Button */}
+            {notifPermission !== 'unsupported' && (
+              <button
+                type="button"
+                onClick={onEnableNotifications}
+                className={`cursor-pointer inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                  notifPermission === 'granted'
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                    : notifPermission === 'denied'
+                    ? 'border-rose-200 bg-rose-50 text-rose-700'
+                    : 'border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100'
+                }`}
+              >
+                {notifPermission === 'denied' ? (
+                  <BellOff className="h-3.5 w-3.5" />
+                ) : (
+                  <Bell className="h-3.5 w-3.5" />
+                )}
+                <span className="hidden sm:inline">
+                  {notifPermission === 'granted'
+                    ? t.notifEnabledBadge
+                    : notifPermission === 'denied'
+                    ? t.notifBlockedBadge
+                    : t.notifEnableBtn}
+                </span>
+              </button>
+            )}
 
             {/* Desktop Language Flag Dropdown */}
             <div className="relative hidden xl:block" ref={langMenuRef}>

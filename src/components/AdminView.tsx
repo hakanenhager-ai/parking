@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   Ban,
+  BellRing,
   Building2,
   Check,
   Clock,
@@ -48,6 +49,8 @@ interface AdminViewProps {
   onAddSpot: (siteId: string, spotName: string, type: SpotType) => void;
   onCloseSpotFromDate: (siteId: string, spotId: string, closedFromDate: string) => void;
   onReactivateSpot: (siteId: string, spotId: string) => void;
+  onTestBookingNotification: () => void;
+  onTestMondayNotification: () => void;
 }
 
 export function AdminView({
@@ -66,6 +69,8 @@ export function AdminView({
   onAddSpot,
   onCloseSpotFromDate,
   onReactivateSpot,
+  onTestBookingNotification,
+  onTestMondayNotification,
 }: AdminViewProps) {
   const { locale, t } = useLanguage();
   const today = getTodayDateStr();
@@ -338,6 +343,25 @@ export function AdminView({
               {t.resetTestData}
             </button>
           </div>
+        </div>
+
+        {/* 07:15 Web Notification Test Buttons */}
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-indigo-100 bg-indigo-50/50 px-4 py-2.5">
+          <BellRing className="h-4 w-4 text-indigo-600" />
+          <button
+            type="button"
+            onClick={onTestBookingNotification}
+            className="cursor-pointer rounded-lg border border-indigo-200 bg-white px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-50"
+          >
+            {t.notifTestBookingBtn}
+          </button>
+          <button
+            type="button"
+            onClick={onTestMondayNotification}
+            className="cursor-pointer rounded-lg border border-indigo-200 bg-white px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-50"
+          >
+            {t.notifTestMondayBtn}
+          </button>
         </div>
 
         {/* Site Timezone Picker */}

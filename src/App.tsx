@@ -8,6 +8,12 @@ import { SpecialRequestModal } from './components/SpecialRequestModal';
 import { SpotGrid } from './components/SpotGrid';
 import { WeeklyConfirmationBanner } from './components/WeeklyConfirmationBanner';
 import { useLanguage } from './i18n/LanguageContext';
+import {
+  getNotificationPermission,
+  requestNotificationPermission,
+  sendWebNotification,
+  type NotificationPermissionState,
+} from './services/notificationService';
 import { parkingRepository } from './services/parkingRepository';
 import type {
   AppState,
@@ -35,6 +41,9 @@ export function App() {
   const [currentUserId, setCurrentUserId] = useState<string>('u-aleksandra');
   const [isSpecialRequestOpen, setIsSpecialRequestOpen] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
+  const [notifPermission, setNotifPermission] = useState<NotificationPermissionState>(() =>
+    getNotificationPermission()
+  );
   const isRemoteUpdateRef = useRef(false);
 
   useEffect(() => {
@@ -433,6 +442,50 @@ export function App() {
     showToast(t.toastResetData, 'info');
   };
 
+  const handleEnableNotifications = async () => {
+    const perm = await requestNotificationPermission();
+    setNotifPermission(perm);
+    if (perm === 'granted') {
+      await sendWebNotification(t.appName, t.notifSentToast, 'jobbpakering-enabled');
+    } else if (perm === 'denied') {
+      showToast(t.notifDeniedToast, 'info');
+    }
+  };
+
+  const handleTestBookingNotification = async () => {
+    const todayBooking = state.bookings.find(
+      (b) => b.siteId === activeSite.id && b.date === today
+    );
+    const spotLabel = todayBooking?.spotId ?? 'Plats 7';
+    const ok = await sendWebNotification(
+      t.notifBookingTitle(spotLabel),
+      t.notifBookingBody(activeSite.name),
+      'jobbpakering-booking-0715'
+    );
+    setNotifPermission(getNotificationPermission());
+    if (ok) {
+      showToast(t.notifSentToast);
+    } else {
+      showToast(t.notifDeniedToast, 'info');
+    }
+  };
+
+  const handleTestMondayNotification = async () => {
+    const permSpot = myPermanentSpot ?? siteSpots.find((s) => s.type === 'permanent');
+    const spotLabel = permSpot?.id ?? 'Plats 2';
+    const ok = await sendWebNotification(
+      t.notifMondayTitle(spotLabel),
+      t.notifMondayBody,
+      'jobbpakering-monday-0715'
+    );
+    setNotifPermission(getNotificationPermission());
+    if (ok) {
+      showToast(t.notifSentToast);
+    } else {
+      showToast(t.notifDeniedToast, 'info');
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <Header
@@ -452,6 +505,8 @@ export function App() {
         pendingRequestsCount={pendingRequestsCount}
         myBookingsCount={myUpcomingCount}
         totalSpotsCount={siteSpots.length}
+        notifPermission={notifPermission}
+        onEnableNotifications={handleEnableNotifications}
       />
 
       {/* Toast Notification */}
@@ -538,6 +593,8 @@ export function App() {
             onAddSpot={handleAddSpot}
             onCloseSpotFromDate={handleCloseSpotFromDate}
             onReactivateSpot={handleReactivateSpot}
+            onTestBookingNotification={handleTestBookingNotification}
+            onTestMondayNotification={handleTestMondayNotification}
           />
         )}
       </main>
